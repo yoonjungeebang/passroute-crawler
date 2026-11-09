@@ -55,7 +55,7 @@ Resources:
     Properties:
       Runtime: python3.12
       CodeUri: ../src/
-      Handler: app.discord_notifier
+      Handler: handlers.discord_notify.discord_notifier
       Timeout: 30
       MemorySize: 128
       Environment:
@@ -78,7 +78,7 @@ Resources:
     Properties:
       Runtime: python3.12
       CodeUri: ../src/
-      Handler: app.dlq_daily_check
+      Handler: handlers.discord_notify.dlq_daily_check
       Timeout: 30
       MemorySize: 128
       Environment:
