@@ -1,6 +1,13 @@
 name: CI
 
 on:
+  push:
+    branches: [main, develop]
+    paths-ignore:
+      - Dockerfile.base
+      - "docs/**"
+      - "**.md"
+      - ".claude/**"
   pull_request:
     branches: [main, develop]
 
@@ -30,14 +37,18 @@ jobs:
       - name: Unit tests
         run: pytest tests/unit/ -v
 
+      # 아래 SAM 검증은 AWS 자격 증명이 필요해 기존처럼 PR에서만 실행한다.
       - uses: aws-actions/setup-sam@v2
+        if: github.event_name == 'pull_request'
 
       - uses: aws-actions/configure-aws-credentials@v4
+        if: github.event_name == 'pull_request'
         with:
           role-to-assume: ${{ secrets.OIDC_ROLE_ARN }}
           aws-region: ${{ secrets.AWS_REGION }}
 
       - name: SAM validate
+        if: github.event_name == 'pull_request'
         run: |
           for f in infra/*.yaml; do
             echo "Validating $f"

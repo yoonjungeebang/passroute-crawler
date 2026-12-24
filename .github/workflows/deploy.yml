@@ -1,13 +1,7 @@
 name: Deploy
 
+# 수동 실행 전용 (Actions 탭 > Run workflow).
 on:
-  push:
-    branches: [main, develop]
-    paths-ignore:
-      - Dockerfile.base
-      - "docs/**"
-      - "**.md"
-      - ".claude/**"
   workflow_dispatch:
 
 permissions:

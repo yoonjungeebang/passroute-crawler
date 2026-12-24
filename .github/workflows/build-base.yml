@@ -1,11 +1,7 @@
 name: Build Base Image
 
+# 수동 실행 전용. Dockerfile.base나 src/requirements-docker.txt를 바꿨다면 배포 전에 실행한다.
 on:
-  push:
-    branches: [main, develop]
-    paths:
-      - Dockerfile.base
-      - src/requirements-docker.txt
   workflow_dispatch:
 
 permissions:
