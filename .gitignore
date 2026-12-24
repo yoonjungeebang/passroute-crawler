@@ -244,6 +244,12 @@ $RECYCLE.BIN/
 # End of https://www.gitignore.io/api/osx,linux,python,windows,pycharm,visualstudiocode
 
 docs/
-CLAUDE.md
 .aws-sam/
-.claude
+
+# Claude Code 개인 설정 (공유용 .claude/는 커밋한다)
+CLAUDE.local.md
+.claude/*
+!.claude/CLAUDE.md
+!.claude/settings.json
+!.claude/hooks/
+!.claude/agents/
