@@ -1,9 +1,9 @@
 #!/bin/bash
-# Stop 훅: 커밋하지 않은 코드 변경이 있으면 검사를 돌리고, 실패하면 한 번 되돌려 보낸다. (jq 필요)
+# Stop 훅: 커밋하지 않은 코드 변경이 있으면 검사를 돌리고, 실패하면 한 번 되돌려 보낸다.
 input=$(cat)
 cd "$CLAUDE_PROJECT_DIR" || exit 0
 # 이미 한 번 되돌려 보냈다면 종료를 허용한다.
-[ "$(jq -r '.stop_hook_active' <<<"$input")" = "true" ] && exit 0
+grep -Eq '"stop_hook_active"[[:space:]]*:[[:space:]]*true' <<<"$input" && exit 0
 
 paths=('*.py' src/config)
 [ -z "$(git status --porcelain -uall -- "${paths[@]}")" ] && exit 0
@@ -17,7 +17,7 @@ state=$({
 } | git hash-object --stdin)
 [ "$(cat "$stamp" 2>/dev/null)" = "$state" ] && exit 0
 
-skip() { jq -n --arg m "$1" '{systemMessage: $m}'; exit 0; }
+skip() { printf '{"systemMessage": "%s"}\n' "$1"; exit 0; }
 
 PY=.venv/bin/python; [ -x "$PY" ] || PY=python3
 "$PY" -c 'import flake8, pytest' 2>/dev/null || skip "flake8 또는 pytest가 없어 자동 검사를 건너뛰었습니다. CLAUDE.md의 준비 명령을 실행하세요."
