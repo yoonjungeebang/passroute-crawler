@@ -2,7 +2,7 @@
 name: 'Issue: Maintenance'
 about: 리팩토링, 기술 부채 해소, 인프라/설정 변경 등 유지보수 작업에 사용해주세요.
 title: '[REFACTOR] '
-labels: chore
+labels: refactor
 assignees: ''
 
 ---
