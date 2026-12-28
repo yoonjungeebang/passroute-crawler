@@ -5,7 +5,7 @@ cd "$CLAUDE_PROJECT_DIR" || exit 0
 # 이미 한 번 되돌려 보냈다면 종료를 허용한다.
 grep -Eq '"stop_hook_active"[[:space:]]*:[[:space:]]*true' <<<"$input" && exit 0
 
-paths=('*.py' src/config)
+paths=('*.py' src/config .flake8 layers/shared/requirements.txt)
 [ -z "$(git status --porcelain -uall -- "${paths[@]}")" ] && exit 0
 
 # 마지막으로 통과한 변경과 내용이 같으면 다시 돌리지 않는다.
@@ -19,8 +19,12 @@ state=$({
 
 skip() { printf '{"systemMessage": "%s"}\n' "$1"; exit 0; }
 
-PY=.venv/bin/python; [ -x "$PY" ] || PY=python3
-"$PY" -c 'import flake8, pytest' 2>/dev/null || skip "flake8 또는 pytest가 없어 자동 검사를 건너뛰었습니다. CLAUDE.md의 준비 명령을 실행하세요."
+# 필요한 패키지가 모두 있는 파이썬을 찾는다. Scripts는 Windows 가상환경의 경로다.
+PY=
+for p in .venv/bin/python .venv/Scripts/python.exe python3 python; do
+  "$p" -c 'import flake8, pytest, boto3' 2>/dev/null && PY=$p && break
+done
+[ -n "$PY" ] || skip "검사에 필요한 파이썬 패키지가 없어 자동 검사를 건너뛰었습니다. CLAUDE.md의 준비 명령을 실행하세요."
 run_checks() { "$PY" -m flake8 src/ tests/ && "$PY" -m pytest tests/unit/ -q --tb=short; }
 
 if ! output=$(run_checks 2>&1); then

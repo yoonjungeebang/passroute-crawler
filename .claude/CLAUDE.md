@@ -24,7 +24,7 @@ Python 3.12, AWS Lambda 기반 크롤러.
 - Mock은 외부 API처럼 직접 띄울 수 없는 것에만 쓴다.
 
 ## CI/CD
-- CI(`ci.yml`)는 `main`·`develop` 푸시와 PR에서 자동으로 실행된다.
+- CI(`ci.yml`)는 `main`·`develop` 푸시와 PR에서 자동으로 실행된다. 문서, `.claude/`, `Dockerfile.base`만 바꾼 푸시에서는 실행되지 않는다.
 - 배포(`deploy.yml`)와 베이스 이미지 빌드(`build-base.yml`)는 수동으로 실행한다. 사용자가 요청하지 않으면 실행하지 않는다.
 - `Dockerfile.base`나 `src/requirements-docker.txt`를 바꿨다면 배포 전에 `build-base.yml`을 먼저 실행해야 한다.
 
