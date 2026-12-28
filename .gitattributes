@@ -1,0 +1,2 @@
+# Windows에서 줄바꿈이 CRLF로 바뀌면 훅이 실행되지 않는다
+/.claude/hooks/*.sh text eol=lf
